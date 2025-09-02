@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Calculator Hub - Professional Calculators for Life</title>
+    <meta name="description" content="Professional calculators for life's important decisions. Accurate, fast, and beautifully designed tools for moving, finance, cooking and more.">
+    
+    <style>
+        /* All styles for the homepage */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2D3748;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-auto {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        h1, h2, h3, h4 {
+            line-height: 1.3;
+            font-weight: 600;
+            color: #2D3748;
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2rem; }
+        h3 { font-size: 1.5rem; }
+        h4 { font-size: 1.25rem; }
+
+        p {
+            margin-bottom: 1rem;
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        a {
+            color: #6B73FF;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: #45B7D1;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255,255,255,0.95);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #6B73FF;
+        }
+
+        .nav-links a {
+            margin-left: 2rem;
+            font-weight: 500;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #6B73FF 0%, #4ECDC4 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            color: white;
+        }
+
+        .status-box {
+            background: rgba(255,255,255,0.2);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem auto;
+            max-width: 500px;
+        }
+
+        /* Sections */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-alt {
+            background: #F8F9FA;
+        }
+
+        /* Category Cards */
+        .category-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(107, 115, 255, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(107, 115, 255, 0.15);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            color: #2D3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-card p {
+            color: #718096;
+            margin-bottom: 1rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Calculator Cards */
+        .calculator-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(107, 115, 255, 0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .calculator-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(107, 115, 255, 0.15);
+        }
+
+        .calculator-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .calculator-icon {
+            font-size: 2rem;
+        }
+
+        .calculator-card h4 {
+            color: #2D3748;
+            margin: 0;
+        }
+
+        .calculator-card p {
+            color: #718096;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #6B73FF;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+        }
+
+        .click-hint {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(107, 115, 255, 0.1);
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background: #2D3748;
+            color: white;
+            padding: 2rem 0;
+        }
+
+        footer p {
+            margin: 0;
+            opacity: 0.8;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .container { padding: 0 1rem; }
+            .nav-links a { margin-left: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">🧮 Smart Calculator Hub</div>
+                <div class="nav-links">
+                    <a href="#categories">Categories</a>
+                    <a href="#featured">Calculators</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="fade-in">Smart Calculator Hub</h1>
+            <p class="fade-in">
+                Professional calculators for life's important decisions. Accurate, fast, and beautifully designed tools to help you make informed choices.
+            </p>
+            <div class="status-box fade-in">
+                <p style="margin: 0; font-size: 1.1rem;">
+                    🚀 <strong>Your calculator is now live and connected!</strong><br>
+                    Click the calculator cards below to try them out
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="section">
+        <div class="container">
+            <h2 class="text-center">Calculator Categories</h2>
+            <p class="text-center" style="font-size: 1.1rem; max-width: 600px; margin: 0 auto 3rem;">
+                Explore our comprehensive collection of specialized calculators, designed to help you make accurate calculations for every aspect of life.
+            </p>
+            
+            <div class="grid grid-auto">
+                <!-- Moving Category - Active and Clickable -->
+                <div class="category-card" onclick="document.getElementById('featured').scrollIntoView({ behavior: 'smooth' });">
+                    <div class="category-icon">📦</div>
+                    <h3>Moving & Organization</h3>
+                    <p>Calculate moving costs, box requirements, and organize your relocation efficiently.</p>
+                    <span class="status-badge" style="background: #6B73FF;">1 Calculator Available</span>
+                    <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(107, 115, 255, 0.1);">
+                        <span style="color: #6B73FF; font-weight: 500;">👆 Click to explore calculators</span>
+                    </div>
+                </div>
+                
+                <!-- Cooking Category - Coming Soon -->
+                <div class="category-card" style="opacity: 0.7; cursor: default;">
+                    <div class="category-icon">👨‍🍳</div>
+                    <h3>Cooking & Recipes</h3>
+                    <p>Scale recipes, convert measurements, and calculate nutritional information.</p>
+                    <span class="status-badge" style="background: #718096;">Coming Soon</span>
+                </div>
+                
+                <!-- Finance Category - Coming Soon -->
+                <div class="category-card" style="opacity: 0.7; cursor: default;">
+                    <div class="category-icon">💰</div>
+                    <h3>Finance & Budgeting</h3>
+                    <p>Mortgage calculations, loan payments, investment returns, and budget planning.</p>
+                    <span class="status-badge" style="background: #718096;">Coming Soon</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Calculators -->
+    <section id="featured" class="section section-alt">
+        <div class="container">
+            <h2 class="text-center">Featured Calculators</h2>
+            <p class="text-center" style="font-size: 1.1rem; max-width: 600px; margin: 0 auto 3rem;">
+                Our most popular and useful calculators, handpicked to solve common everyday problems.
+            </p>
+            
+            <div class="grid grid-auto">
+                <!-- Moving Box Calculator - Now Clickable! -->
+                <div class="calculator-card" onclick="navigateToCalculator('/moving/box-calculator/')">
+                    <div class="calculator-header">
+                        <div class="calculator-icon">📦</div>
+                        <h4>Moving Box Calculator</h4>
+                    </div>
+                    <p>Calculate exactly how many boxes you need for your move based on room size, belongings, and packing style. Get accurate estimates to avoid over or under-ordering.</p>
+                    <div class="tags">
+                        <span class="tag">Moving Tools</span>
+                        <span class="tag">Home Planning</span>
+                        <span class="tag">Quick Results</span>
+                        <span class="tag">Mobile Friendly</span>
+                    </div>
+                    <div class="click-hint">
+                        <span style="color: #6B73FF; font-weight: 500;">🧮 Click to Use Calculator</span>
+                    </div>
+                </div>
+                
+                <!-- Placeholder for future calculators -->
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(107, 115, 255, 0.1); text-align: center; opacity: 0.7;">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">🔜</div>
+                    <h4 style="color: #718096;">More Calculators Coming Soon</h4>
+                    <p style="color: #718096; margin-bottom: 1rem;">We're building additional calculators for:</p>
+                    <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+                        <span style="background: #e2e8f0; color: #4a5568; padding: 0.25rem 0.5rem; border-radius: 15px; font-size: 0.75rem;">Moving Cost Estimator</span>
+                        <span style="background: #e2e8f0; color: #4a5568; padding: 0.25rem 0.5rem; border-radius: 15px; font-size: 0.75rem;">Recipe Scaler</span>
+                        <span style="background: #e2e8f0; color: #4a5568; padding: 0.25rem 0.5rem; border-radius: 15px; font-size: 0.75rem;">Mortgage Calculator</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" style="background: white;">
+        <div class="container">
+            <div class="text-center" style="max-width: 800px; margin: 0 auto;">
+                <h2>Why Use Professional Calculators?</h2>
+                <p style="font-size: 1.1rem; color: #718096; margin-bottom: 2rem;">
+                    Making important life decisions shouldn't be left to guesswork. Our professional calculator suite provides accurate, reliable calculations for everything from moving logistics to financial planning.
+                </p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin: 3rem 0;">
+                    <div>
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">⚡</div>
+                        <h4>Fast & Accurate</h4>
+                        <p style="font-size: 0.9rem;">Get results in seconds with industry-standard calculations</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">📱</div>
+                        <h4>Mobile Friendly</h4>
+                        <p style="font-size: 0.9rem;">Works perfectly on phones, tablets, and computers</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🎯</div>
+                        <h4>Professional Grade</h4>
+                        <p style="font-size: 0.9rem;">Built with real-world data and expert knowledge</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🔒</div>
+                        <h4>Privacy First</h4>
+                        <p style="font-size: 0.9rem;">Your data stays private - calculations happen in your browser</p>
+                    </div>
+                </div>
+
+                <p>All calculators feature step-by-step instructions, helpful tips, and professional guidance to ensure you get the most accurate results every time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p>&copy; 2024 Smart Calculator Hub. Making calculations simple and accurate.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation function for calculators
+        function navigateToCalculator(url) {
+            // For local testing, we need to handle the path differently
+            const currentPath = window.location.href;
+            
+            if (currentPath.includes('file://')) {
+                // Local file testing - construct the correct path
+                const basePath = currentPath.substring(0, currentPath.lastIndexOf('/'));
+                window.location.href = basePath + url + 'index.html';
+            } else {
+                // Production - use the normal URL
+                window.location.href = url;
+            }
+        }
+        
+        // Add some simple interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Smart Calculator Hub loaded successfully!');
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Add hover effects to calculator cards
+            document.querySelectorAll('.calculator-card[onclick]').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

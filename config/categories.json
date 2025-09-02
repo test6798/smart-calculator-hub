@@ -1,0 +1,36 @@
+{
+  "categories": {
+    "moving": {
+      "id": "moving",
+      "name": "Moving & Organization",
+      "description": "Calculate moving costs, box requirements, and organize your relocation efficiently.",
+      "icon": "📦",
+      "color": "#6B73FF",
+      "status": "active",
+      "calculatorCount": 1,
+      "url": "/moving/",
+      "seoTitle": "Moving Calculators - Box Calculator | Smart Calculator Hub",
+      "seoDescription": "Professional moving calculators to plan your move perfectly. Calculate boxes needed and estimate costs."
+    },
+    "cooking": {
+      "id": "cooking",
+      "name": "Cooking & Recipes",
+      "description": "Scale recipes, convert measurements, and calculate nutritional information.",
+      "icon": "👨‍🍳",
+      "color": "#4ECDC4",
+      "status": "coming-soon",
+      "calculatorCount": 0,
+      "url": "/cooking/"
+    },
+    "finance": {
+      "id": "finance",
+      "name": "Finance & Budgeting",
+      "description": "Mortgage calculations, loan payments, investment returns, and budget planning.",
+      "icon": "💰",
+      "color": "#45B7D1",
+      "status": "coming-soon",
+      "calculatorCount": 0,
+      "url": "/finance/"
+    }
+  }
+}

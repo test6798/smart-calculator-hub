@@ -1,0 +1,36 @@
+[build]
+  publish = "."
+  command = ""
+
+[build.environment]
+  NODE_VERSION = "18"
+
+# Redirect rules for better SEO
+[[redirects]]
+  from = "/moving-boxes"
+  to = "/moving/box-calculator/"
+  status = 301
+
+[[redirects]]
+  from = "/box-calculator"
+  to = "/moving/box-calculator/"
+  status = 301
+
+# Security headers for better security
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+
+# Cache optimization for faster loading
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

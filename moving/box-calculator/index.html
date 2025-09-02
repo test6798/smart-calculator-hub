@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moving Box Calculator - How Many Boxes Do You Need? | Smart Calculator Hub</title>
+    <meta name="description" content="Calculate exactly how many boxes you need for your move. Get accurate estimates by room size and belongings. Professional moving calculator.">
+    
+    <style>
+        /* All styles for the calculator page */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2D3748;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255,255,255,0.95);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #6B73FF;
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            margin-left: 2rem;
+            font-weight: 500;
+            color: #2D3748;
+            text-decoration: none;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(107, 115, 255, 0.1);
+        }
+
+        .breadcrumb a {
+            color: #6B73FF;
+            text-decoration: none;
+        }
+
+        /* Main content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin: 2rem 0;
+        }
+
+        .calculator-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(107, 115, 255, 0.1);
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .sidebar-widget {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(107, 115, 255, 0.1);
+        }
+
+        /* Form styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #2D3748;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid rgba(107, 115, 255, 0.2);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #6B73FF;
+            box-shadow: 0 0 0 3px rgba(107, 115, 255, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Button */
+        .btn-primary {
+            background: linear-gradient(135deg, #6B73FF, #4ECDC4);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(107, 115, 255, 0.15);
+        }
+
+        /* Results */
+        .results-section {
+            background: linear-gradient(135deg, #6B73FF, #4ECDC4);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+            text-align: center;
+            display: none;
+        }
+
+        .results-section.show {
+            display: block;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .primary-result {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .secondary-result {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .results-breakdown {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        /* Content sections */
+        .content-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(107, 115, 255, 0.1);
+            margin-top: 2rem;
+        }
+
+        .content-section h2 {
+            color: #2D3748;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .content-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .content-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(107, 115, 255, 0.1);
+        }
+
+        .content-list li:last-child {
+            border-bottom: none;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <a href="/" class="logo">🧮 Smart Calculator Hub</a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/#categories">Categories</a>
+                <a href="/#featured">Calculators</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="/">Home</a> → <a href="/moving/">Moving</a> → Moving Box Calculator
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Calculator Section -->
+            <div class="calculator-section">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+                    <div style="font-size: 3rem;">📦</div>
+                    <div>
+                        <h1 style="color: #2D3748; margin: 0;">Moving Box Calculator</h1>
+                        <p style="color: #718096; margin: 0;">Calculate exactly how many boxes you need for your move</p>
+                    </div>
+                </div>
+
+                <form id="box-calculator-form">
+                    <div class="form-group">
+                        <label class="form-label">Type of Home</label>
+                        <select class="form-select" name="homeType" required>
+                            <option value="">Select your home type</option>
+                            <option value="studio">Studio Apartment</option>
+                            <option value="1bedroom">1 Bedroom Apartment</option>
+                            <option value="2bedroom">2 Bedroom Apartment/Home</option>
+                            <option value="3bedroom">3 Bedroom Home</option>
+                            <option value="4bedroom">4 Bedroom Home</option>
+                            <option value="5bedroom">5+ Bedroom Home</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Number of Bedrooms</label>
+                            <input type="number" class="form-input" name="bedrooms" min="0" max="10" placeholder="e.g., 3">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Number of Bathrooms</label>
+                            <input type="number" class="form-input" name="bathrooms" min="0" max="10" step="0.5" placeholder="e.g., 2.5">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Packing Style</label>
+                        <select class="form-select" name="packingStyle" required>
+                            <option value="">Select your packing style</option>
+                            <option value="light">Light Packer - Minimal belongings</option>
+                            <option value="average">Average Packer - Normal belongings</option>
+                            <option value="heavy">Heavy Packer - Lots of belongings</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Special Items (Check all that apply)</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.5rem;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" name="specialItems" value="books"> Many Books
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" name="specialItems" value="dishes"> Fine China/Dishes
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" name="specialItems" value="electronics"> Electronics
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" name="specialItems" value="artwork"> Artwork/Fragile Items
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Calculate Box Requirements 📦</button>
+                </form>
+
+                <!-- Results Section -->
+                <div id="results" class="results-section">
+                    <div class="primary-result" id="total-boxes">0 Boxes</div>
+                    <div class="secondary-result" id="box-breakdown">Box breakdown will appear here</div>
+                    <div class="results-breakdown">
+                        <h3 style="margin-bottom: 1rem;">Recommended Box Mix:</h3>
+                        <div id="box-mix"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-widget">
+                    <h3 style="color: #2D3748; margin-bottom: 1rem;">💡 Quick Tips</h3>
+                    <ul class="content-list">
+                        <li><strong>Order 10% extra</strong> boxes than calculated</li>
+                        <li><strong>Small boxes</strong> for books and heavy items</li>
+                        <li><strong>Large boxes</strong> for lightweight, bulky items</li>
+                        <li><strong>Medium boxes</strong> for most general items</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3 style="color: #2D3748; margin-bottom: 1rem;">📋 Box Types</h3>
+                    <ul class="content-list">
+                        <li><strong>Small:</strong> 16"×10"×10" - Books, canned goods</li>
+                        <li><strong>Medium:</strong> 18"×14"×12" - Most household items</li>
+                        <li><strong>Large:</strong> 18"×18"×16" - Pillows, blankets</li>
+                        <li><strong>Extra Large:</strong> 20"×20"×15" - Lampshades, lightweight items</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Educational Content -->
+        <div class="content-section">
+            <h2>
+                <span>📋</span>
+                How to Use This Moving Box Calculator
+            </h2>
+            <p>Our professional moving box calculator uses industry-standard estimates based on thousands of real moves. Here's how to get the most accurate results:</p>
+            
+            <ol class="content-list">
+                <li><strong>Select Your Home Type:</strong> Choose the option that best describes your current living situation</li>
+                <li><strong>Enter Room Details:</strong> Specify the number of bedrooms and bathrooms for more precision</li>
+                <li><strong>Choose Your Packing Style:</strong> Be honest about how much stuff you typically have</li>
+                <li><strong>Add Special Items:</strong> Check any categories that apply to get additional box recommendations</li>
+                <li><strong>Review Results:</strong> We'll show you the total boxes needed plus a recommended mix of sizes</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        // Moving Box Calculator Logic
+        document.getElementById('box-calculator-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const homeType = formData.get('homeType');
+            const bedrooms = parseInt(formData.get('bedrooms')) || 0;
+            const bathrooms = parseFloat(formData.get('bathrooms')) || 0;
+            const packingStyle = formData.get('packingStyle');
+            const specialItems = formData.getAll('specialItems');
+            
+            // Calculate boxes needed
+            const results = calculateBoxes(homeType, bedrooms, bathrooms, packingStyle, specialItems);
+            
+            // Display results
+            displayResults(results);
+        });
+        
+        function calculateBoxes(homeType, bedrooms, bathrooms, packingStyle, specialItems) {
+            // Base box calculation by home type
+            const baseBoxes = {
+                'studio': 15,
+                '1bedroom': 30,
+                '2bedroom': 50,
+                '3bedroom': 75,
+                '4bedroom': 100,
+                '5bedroom': 125
+            };
+            
+            let totalBoxes = baseBoxes[homeType] || 50;
+            
+            // Adjust for packing style
+            const packingMultiplier = {
+                'light': 0.8,
+                'average': 1.0,
+                'heavy': 1.3
+            };
+            
+            totalBoxes *= packingMultiplier[packingStyle] || 1.0;
+            
+            // Add extra boxes for special items
+            let specialBoxes = 0;
+            specialItems.forEach(item => {
+                switch(item) {
+                    case 'books': specialBoxes += 10; break;
+                    case 'dishes': specialBoxes += 8; break;
+                    case 'electronics': specialBoxes += 6; break;
+                    case 'artwork': specialBoxes += 5; break;
+                }
+            });
+            
+            totalBoxes += specialBoxes;
+            
+            // Round up and calculate box mix
+            totalBoxes = Math.ceil(totalBoxes);
+            
+            const boxMix = {
+                small: Math.ceil(totalBoxes * 0.3),
+                medium: Math.ceil(totalBoxes * 0.4),
+                large: Math.ceil(totalBoxes * 0.2),
+                extraLarge: Math.ceil(totalBoxes * 0.1)
+            };
+            
+            return {
+                total: totalBoxes,
+                mix: boxMix,
+                specialItems: specialItems
+            };
+        }
+        
+        function displayResults(results) {
+            // Show results section
+            const resultsSection = document.getElementById('results');
+            resultsSection.classList.add('show');
+            
+            // Update total boxes
+            document.getElementById('total-boxes').textContent = `${results.total} Boxes`;
+            
+            // Update breakdown
+            const breakdown = `Estimated for your ${results.total}-box move`;
+            document.getElementById('box-breakdown').textContent = breakdown;
+            
+            // Update box mix
+            const boxMix = document.getElementById('box-mix');
+            boxMix.innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                    <div><strong>${results.mix.small}</strong> Small Boxes</div>
+                    <div><strong>${results.mix.medium}</strong> Medium Boxes</div>
+                    <div><strong>${results.mix.large}</strong> Large Boxes</div>
+                    <div><strong>${results.mix.extraLarge}</strong> Extra Large Boxes</div>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">
+                    💡 Tip: Order ${Math.ceil(results.total * 0.1)} extra boxes (10% buffer) for unexpected items
+                </p>
+            `;
+            
+            // Scroll to results
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

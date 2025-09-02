@@ -1,0 +1,20 @@
+{
+  "calculators": {
+    "moving-box-calculator": {
+      "id": "moving-box-calculator",
+      "categoryId": "moving",
+      "name": "Moving Box Calculator",
+      "shortDescription": "Calculate exactly how many boxes you need for your move",
+      "fullDescription": "Calculate exactly how many boxes you need for your move based on room size, belongings, and packing style. Get accurate estimates to avoid over or under-ordering.",
+      "icon": "📦",
+      "difficulty": "easy",
+      "url": "/moving/box-calculator/",
+      "tags": ["Moving Tools", "Home Planning", "Quick Results", "Mobile Friendly"],
+      "status": "active",
+      "featured": true,
+      "seoTitle": "Moving Box Calculator - How Many Boxes Do You Need? | Smart Calculator Hub",
+      "seoDescription": "Calculate exactly how many boxes you need for your move. Get accurate estimates by room size and belongings.",
+      "keywords": "moving boxes, box calculator, moving supplies, packing boxes"
+    }
+  }
+}
